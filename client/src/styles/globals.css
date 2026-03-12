@@ -1,0 +1,35 @@
+@import './tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-base text-primary font-body antialiased;
+  }
+
+  /* Hide number input spin buttons for industrial look */
+  input::-webkit-outer-spin-button,
+  input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type=number] {
+    -moz-appearance: textfield;
+  }
+}
+
+@layer components {
+  .table-input {
+    @apply w-full h-12 bg-transparent text-right pr-4 font-data font-semibold transition-all outline-none;
+  }
+  .table-input:hover {
+    background-color: var(--bg-hover);
+  }
+  .table-input:focus {
+    background-color: var(--bg-base);
+    @apply ring-inset ring-2 ring-blue;
+  }
+}
